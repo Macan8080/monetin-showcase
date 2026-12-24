@@ -23,8 +23,8 @@ test('all catalog routes and assets load without runtime errors or overflow',asy
  for(const route of ['/','/kategori/template','/karya/studio-kit','/kreator/nadia-putri','/kreator','/pajang']){
   await page.goto(route);await page.evaluate(()=>document.fonts.ready);await expect(page.locator('h1')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route).toBeTruthy();
-  await page.locator('img').evaluateAll(imgs=>imgs.forEach(i=>i.loading='eager'));
-  await expect.poll(()=>page.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src)),{message:route}).toEqual([]);
+  await page.locator('img').evaluateAll(imgs=>imgs.forEach(i=>(i as HTMLImageElement).loading='eager'));
+  await expect.poll(()=>page.locator('img').evaluateAll(imgs=>imgs.map(i=>i as HTMLImageElement).filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src)),{message:route}).toEqual([]);
  }
  for(const work of catalog.works)expect((await request.get(`/karya/${work.slug}`)).status()).toBe(200);
  for(const creator of catalog.creators)expect((await request.get(`/kreator/${creator.slug}`)).status()).toBe(200);
