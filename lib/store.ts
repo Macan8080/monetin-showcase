@@ -1,5 +1,5 @@
 import 'server-only';
-import {get,put} from '@vercel/blob';
+import {get,head,put,BlobNotFoundError} from '@vercel/blob';
 import {randomUUID,createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import path from 'node:path';
@@ -16,12 +16,15 @@ const initial=():Store=>({revision:'seed',catalog:structuredClone(seed),submissi
 const localRoot=()=>!process.env.VERCEL?process.env.MONETIN_LOCAL_STORE:undefined;
 type ReadResult<T>={data:T;etag?:string};
 
-async function readJSON<T>(name:string):Promise<ReadResult<T>|null>{
+async function readJSON<T>(name:string,forWrite=false):Promise<ReadResult<T>|null>{
  const root=localRoot();if(root){try{const data=JSON.parse(await readFile(path.join(root,name),'utf8'));return {data,etag:createHash('sha256').update(JSON.stringify(data)).digest('hex')}}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return null;throw e}}
  if(!storageReady())return null;
+ // Read the canonical storage ETag before the body. A concurrent update after
+ // this metadata read makes the conditional write fail safely instead of losing data.
+ let etag:string|undefined;if(forWrite){try{etag=(await head(`monetin/${name}`)).etag}catch(e){if(e instanceof BlobNotFoundError)return null;throw e}}
  const result=await get(`monetin/${name}`,{access:'private',useCache:false});
  if(!result)return null;if(result.statusCode!==200)throw new StoreError('Data belum dapat dibaca. Coba lagi.');
- return {data:await new Response(result.stream).json(),etag:result.blob.etag};
+ return {data:await new Response(result.stream).json(),etag:etag||result.blob.etag};
 }
 async function writeJSON(name:string,data:unknown,etag?:string){
  const root=localRoot();if(root){const current=await readJSON(name);if(current?.etag!==etag)throw new StoreError('Data berubah. Muat ulang sebelum menyimpan.',409);const file=path.join(root,name);await mkdir(path.dirname(file),{recursive:true});const temp=file+'.'+randomUUID()+'.tmp';await writeFile(temp,JSON.stringify(data));await rename(temp,file);return}
@@ -35,12 +38,12 @@ async function serial<T>(operation:()=>Promise<T>):Promise<T>{if(!localRoot())re
 export async function readStore():Promise<Store>{return (await readJSON<Store>('showcase.json'))?.data??initial()}
 export const getPublicCatalog=cache(async()=>publicCatalog((await readStore()).catalog));
 export async function updateStore(update:(state:Store)=>Store,expectedRevision?:string){return serial(async()=>{
- const saved=await readJSON<Store>('showcase.json');const state=saved?.data??initial();
+ const saved=await readJSON<Store>('showcase.json',true);const state=saved?.data??initial();
  if(expectedRevision&&state.revision!==expectedRevision)throw new StoreError('Data berubah. Muat ulang sebelum menyimpan.',409);
  const next=update(structuredClone(state));next.revision=randomUUID();await writeJSON('showcase.json',next,saved?.etag);return next;
 })}
 export async function consumeRate(key:string,limit:number,windowMs:number){return serial(async()=>{
  const name=`limits/${createHash('sha256').update(key).digest('hex')}.json`;
- for(let attempt=0;attempt<4;attempt++){const saved=await readJSON<{count:number;reset:number}>(name);const result=nextWindow(saved?.data,limit,windowMs);if(!result.allowed)return false;try{await writeJSON(name,result.bucket,saved?.etag);return true}catch(e){if(!(e instanceof StoreError)||e.status!==409)throw e}}
+ for(let attempt=0;attempt<4;attempt++){const saved=await readJSON<{count:number;reset:number}>(name,true);const result=nextWindow(saved?.data,limit,windowMs);if(!result.allowed)return false;try{await writeJSON(name,result.bucket,saved?.etag);return true}catch(e){if(!(e instanceof StoreError)||e.status!==409)throw e}}
  throw new StoreError('Sedang sibuk. Coba sebentar lagi.',429);
 })}
