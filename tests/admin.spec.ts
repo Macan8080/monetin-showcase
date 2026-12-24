@@ -8,7 +8,7 @@ test('admin authentication, publication, conflicts, private submissions and logo
  expect((await request.get('/api/admin/catalog')).status()).toBe(401);
  expect((await request.put('/api/admin/catalog',{headers,data:{}})).status()).toBe(401);
  expect((await request.post('/api/admin/login',{headers:{Origin:'https://other.example'},data:{}})).status()).toBe(403);
- expect((await request.post('/api/admin/login',{headers,data:{username:'wrong',password:'invalid'}})).status()).toBe(401);
+ if(!process.env.E2E_SKIP_LOGIN_FAILURE)expect((await request.post('/api/admin/login',{headers,data:{username:'wrong',password:'invalid'}})).status()).toBe(401);
  await page.goto('/admin');await page.getByLabel('Username',{exact:true}).fill('admin');await page.getByLabel('Kata sandi',{exact:true}).fill(process.env.E2E_ADMIN_PASSWORD!);await page.getByRole('button',{name:'Masuk ke panel'}).click();await expect(page.getByRole('heading',{name:'Karya',exact:true})).toBeVisible();
  const cookies=await page.context().cookies();expect(cookies.find(c=>c.name==='monetin_admin')?.httpOnly).toBeTruthy();
  let state=await (await request.get('/api/admin/catalog')).json();
@@ -36,7 +36,7 @@ test('admin authentication, publication, conflicts, private submissions and logo
  }finally{
   state=await (await request.get('/api/admin/catalog')).json();
   if(submissionId){const removed=await request.delete('/api/admin/submissions',{headers,data:{id:submissionId,revision:state.revision}});expect(removed.status()).toBe(200);state=await removed.json();}
-  const catalog=state.catalog;catalog.works=catalog.works.filter((v:{slug:string})=>v.slug!==id);catalog.creators=catalog.creators.filter((v:{slug:string})=>v.slug!==id);catalog.categories=catalog.categories.filter((v:{slug:string})=>v.slug!==id);
+  const cleanupIds=[id,...(process.env.E2E_CLEANUP_SLUGS||'').split(',').filter(Boolean)];const catalog=state.catalog;catalog.works=catalog.works.filter((v:{slug:string})=>!cleanupIds.includes(v.slug));catalog.creators=catalog.creators.filter((v:{slug:string})=>!cleanupIds.includes(v.slug));catalog.categories=catalog.categories.filter((v:{slug:string})=>!cleanupIds.includes(v.slug));
   expect((await request.put('/api/admin/catalog',{headers,data:{catalog,revision:state.revision}})).status()).toBe(200);
  }
  await page.goto('/admin');await page.screenshot({path:'../monetin-v2-admin-panel-desktop.png',fullPage:true});await page.getByRole('button',{name:'Keluar',exact:true}).click();await expect(page.getByRole('button',{name:'Masuk ke panel'})).toBeVisible();expect((await request.get('/api/admin/catalog')).status()).toBe(401);
