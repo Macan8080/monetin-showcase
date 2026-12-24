@@ -1,0 +1,7 @@
+import {requireAdmin,readBody,apiError} from '@/lib/auth';
+import {updateStore,StoreError} from '@/lib/store';
+import {publicCatalog} from '@/lib/validation.mjs';
+export async function PATCH(request:Request){try{await requireAdmin(request);const input=await readBody(request,4096);if(!['approved','rejected','pending'].includes(input.status)||typeof input.id!=='string'||typeof input.revision!=='string')throw new StoreError('Status tidak valid.',400);
+ const result=await updateStore(s=>{const item=s.submissions.find(v=>v.id===input.id);if(!item)throw new StoreError('Pengajuan tidak ditemukan.',404);if(input.status==='approved'&&!publicCatalog(s.catalog).works.some(w=>w.slug===input.workSlug))throw new StoreError('Terbitkan karya dan aktifkan kreatornya dahulu sebelum menyetujui.',400);item.status=input.status;item.workSlug=input.status==='approved'?input.workSlug:undefined;return s},input.revision);return Response.json(result,{headers:{'Cache-Control':'no-store'}});
+ }catch(e){return apiError(e)}}
+export async function DELETE(request:Request){try{await requireAdmin(request);const input=await readBody(request,2048);if(typeof input.id!=='string'||typeof input.revision!=='string')throw new StoreError('Pengajuan tidak valid.',400);const result=await updateStore(s=>{if(!s.submissions.some(v=>v.id===input.id))throw new StoreError('Pengajuan tidak ditemukan.',404);return {...s,submissions:s.submissions.filter(v=>v.id!==input.id)}},input.revision);return Response.json(result,{headers:{'Cache-Control':'no-store'}})}catch(e){return apiError(e)}}

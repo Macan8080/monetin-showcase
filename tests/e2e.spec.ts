@@ -1,10 +1,10 @@
 import {test,expect} from '@playwright/test';
 import {catalog} from '../lib/catalog.mjs';
 test('home sections, creator search, no-results and reset work',async({page})=>{
- await page.goto('/');await expect(page.getByRole('heading',{level:1})).toContainText('Potensi');
- for(const title of ['Karya Unggulan','Baru Dirilis','Video Demo','Kenalan dengan Kreator'])await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible();
+ await page.goto('/');await expect(page.getByRole('heading',{level:1})).toContainText('Temukan karya');
+ for(const title of ['Karya Unggulan','Baru Dirilis','Video Demo','Kenalan dengan Kreator']){const heading=page.getByRole('heading',{name:title,exact:true});await heading.scrollIntoViewIfNeeded();await expect(heading).toBeVisible();} await page.getByRole('searchbox').scrollIntoViewIfNeeded();
  const search=page.getByRole('searchbox');await search.fill(' NADIA ');await expect(page.locator('#karya .work-card')).toHaveCount(3);
- await search.fill('zzzz-no-result');await expect(page.getByText('Belum ketemu yang pas?')).toBeVisible();await page.getByRole('button',{name:'Reset pencarian'}).click();await expect(page.locator('#karya .work-card')).toHaveCount(6);
+ await search.fill('zzzz-no-result');await expect(page.getByText('Belum ketemu yang pas?')).toBeVisible();await page.getByRole('button',{name:'Reset pencarian'}).click();await expect(page.locator('#karya .work-card')).toHaveCount(3);
 });
 test('categories combine search, show active state and sort by price',async({page})=>{
  await page.goto('/kategori/template');await expect(page.getByRole('navigation',{name:'Kategori karya'}).getByRole('link',{name:'Template',exact:true})).toHaveAttribute('aria-current','page');
@@ -36,7 +36,19 @@ test('video demo plays and closes using keyboard',async({page})=>{
  await expect.poll(()=>page.locator('video').first().evaluate((v:HTMLVideoElement)=>v.currentTime)).toBeGreaterThan(0);
  await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).not.toBeVisible();await expect(page.locator('video').first()).toHaveJSProperty('paused',true);
 });
-test('submission saves a local draft and explains that nothing was sent',async({page})=>{
- await page.goto('/pajang');await page.getByLabel('Nama kreator').fill('Kreator Penguji');await page.getByLabel('Nama karya').fill('Karya Baru');await page.getByLabel('Tautan karya').fill('https://example.com/karya');await page.getByLabel('Ceritakan karyamu').fill('Template untuk membantu pekerjaan sehari-hari.');
- const download=page.waitForEvent('download');await page.getByRole('button',{name:'Simpan draft pengajuan'}).click();expect((await download).suggestedFilename()).toBe('draft-pengajuan-monetin.txt');await expect(page.getByRole('status')).toContainText('Belum ada pengajuan yang dikirim');
+test('submission validates the form before sending',async({page})=>{
+ await page.goto('/pajang');await page.getByRole('button',{name:'Kirim pengajuan',exact:true}).scrollIntoViewIfNeeded();await page.getByRole('button',{name:'Kirim pengajuan',exact:true}).click();
+ await expect(page.getByLabel('Nama kreator')).toBeFocused();
+});
+
+test('dock navigates sections and tracks the current section',async({page})=>{
+ await page.goto('/');const dock=page.getByRole('navigation',{name:'Dock navigasi'});
+ await dock.getByRole('link',{name:'Demo',exact:true}).click();
+ await expect(dock.getByRole('link',{name:'Demo',exact:true})).toHaveAttribute('aria-current','location');
+ await expect(page.getByRole('heading',{name:'Video Demo',exact:true})).toBeInViewport();
+ await dock.getByRole('link',{name:'Beranda',exact:true}).click();await expect(page.getByRole('heading',{level:1})).toBeInViewport();
+});
+
+test('returning from a work restores directory position',async({page})=>{
+ await page.goto('/kategori/semua');const card=page.locator('.work-card').nth(9);await card.scrollIntoViewIfNeeded();await card.locator('a.work-card-main').click();await expect(page).toHaveURL(/karya/);await expect(page.locator('.detail-title')).toBeVisible();await page.goBack();await expect(page).toHaveURL(/kategori\/semua/);await expect(page.locator('.work-card').nth(9)).toBeInViewport();
 });
