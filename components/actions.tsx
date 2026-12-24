@@ -1,0 +1,17 @@
+'use client';
+import {useId,useRef,useState} from 'react';
+import {ArrowUpRight,X,Play,Copy,Check} from 'lucide-react';
+import type {Demo} from '@/lib/catalog.mjs';
+
+export function ActionButton({url,children,className='button',title='Tautan kreator belum tersedia',message='Karya dan profil ini merupakan data contoh. Tautan pembelian atau kontak asli belum ditambahkan.'}:{url?:string|null;children:React.ReactNode;className?:string;title?:string;message?:string}){
+ const dialog=useRef<HTMLDialogElement>(null);const id=useId();
+ if(url)return <a className={className} href={url} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={17}/></a>;
+ return <><button className={className} onClick={()=>dialog.current?.showModal()}>{children}<ArrowUpRight size={17}/></button><dialog ref={dialog} aria-labelledby={id} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}><button className="icon-button dialog-close" aria-label="Tutup dialog" onClick={()=>dialog.current?.close()}><X/></button><span className="eyebrow">DATA CONTOH</span><h2 id={id}>{title}</h2><p>{message}</p><button className="button" onClick={()=>dialog.current?.close()}>Mengerti</button></dialog></>;
+}
+export function VideoDemo({demo,creator,art}:{demo:Demo;creator:string;art:string}){
+ const dialog=useRef<HTMLDialogElement>(null);const video=useRef<HTMLVideoElement>(null);const id=useId();
+ function close(){video.current?.pause();dialog.current?.close()}
+ return <><button className="demo-card" onClick={()=>{dialog.current?.showModal();video.current?.play().catch(()=>{})}}><span className="demo-image"><img src={art} alt="" loading="lazy" width="800" height="500"/><span className="play-icon"><Play fill="currentColor" size={23}/></span><span className="duration">{demo.duration}</span></span><strong>{demo.title}</strong><small>oleh {creator}</small></button><dialog className="video-dialog" ref={dialog} aria-labelledby={id} onCancel={()=>video.current?.pause()} onClick={e=>{if(e.target===e.currentTarget)close()}}><button className="icon-button dialog-close" aria-label="Tutup video" onClick={close}><X/></button><h2 id={id}>{demo.title}</h2><video ref={video} controls playsInline preload="none" poster={art}><source src={demo.src} type="video/webm"/>Browser Anda belum mendukung video ini.</video><p className="muted small">Demo visual singkat dari karya contoh · tanpa audio</p></dialog></>;
+}
+export function Gallery({images,name}:{images:string[];name:string}){const [active,setActive]=useState(0);return <div className="gallery"><div className="gallery-main"><img src={images[active]} alt={`${name}, tampilan ${active+1}`} width="800" height="500"/><span className="gallery-count">{active+1} / {images.length}</span></div><div className="gallery-thumbs" aria-label="Pilih gambar galeri">{images.map((src,i)=><button key={src} aria-label={`Lihat gambar ${i+1}`} aria-pressed={active===i} onClick={()=>setActive(i)}><img src={src} alt="" width="800" height="500"/></button>)}</div></div>}
+export function ShareButton(){const [copied,setCopied]=useState(false);return <button className="text-link share-button" onClick={async()=>{try{await navigator.clipboard.writeText(location.href);setCopied(true);setTimeout(()=>setCopied(false),2500)}catch{setCopied(false)}}}>{copied?<Check size={16}/>:<Copy size={16}/>}<span aria-live="polite">{copied?'Tautan disalin':'Salin tautan'}</span></button>}

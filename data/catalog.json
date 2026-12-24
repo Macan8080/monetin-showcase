@@ -1,0 +1,602 @@
+{
+  "site": {
+    "name": "Monetin Showcase",
+    "sampleData": true,
+    "submissionUrl": null
+  },
+  "categories": [
+    {
+      "slug": "produk-digital",
+      "name": "Produk Digital",
+      "description": "Alat bantu kecil untuk langkah besar."
+    },
+    {
+      "slug": "jasa",
+      "name": "Jasa",
+      "description": "Temukan keahlian yang melengkapi idemu."
+    },
+    {
+      "slug": "template",
+      "name": "Template",
+      "description": "Mulai lebih cepat dengan template siap pakai dari kreator Monetin."
+    },
+    {
+      "slug": "kelas-konten",
+      "name": "Kelas & Konten",
+      "description": "Pengetahuan praktis untuk terus bertumbuh."
+    },
+    {
+      "slug": "ai-tools",
+      "name": "AI Tools",
+      "description": "Beri ruang untuk ide. Biar tools membantu sisanya."
+    }
+  ],
+  "creators": [
+    {
+      "slug": "nadia-putri",
+      "name": "Nadia Putri",
+      "role": "Brand designer",
+      "tagline": "Membantu brand kecil menemukan bentuk visualnya.",
+      "skills": [
+        "Brand identity",
+        "Desain visual",
+        "Template digital"
+      ],
+      "bio": "Saya percaya brand yang baik dimulai dari cerita yang jelas. Lewat desain yang sederhana dan konsisten, saya membantu pemilik usaha dan kreator tampil lebih percaya diri.",
+      "bioMore": "Di sini, saya berbagi template dan alat bantu visual yang mudah dipakai untuk membangun identitas brand pertamamu.",
+      "avatar": "/avatars/nadia-putri.svg",
+      "contactUrl": null,
+      "portfolioUrl": null
+    },
+    {
+      "slug": "dimas-pratama",
+      "name": "Dimas Pratama",
+      "role": "Digital creator",
+      "tagline": "Membuat urusan angka jadi lebih sederhana.",
+      "skills": [
+        "Keuangan",
+        "Spreadsheet",
+        "Digital product"
+      ],
+      "bio": "Saya membangun alat bantu praktis untuk pemilik usaha yang ingin memahami angka tanpa tenggelam dalam kerumitan.",
+      "bioMore": "Mulai dari pencatatan harian sampai invoice, semuanya berangkat dari kebutuhan sederhana dalam menjalankan usaha.",
+      "avatar": "/avatars/dimas-pratama.svg",
+      "contactUrl": null,
+      "portfolioUrl": null
+    },
+    {
+      "slug": "alya-rahma",
+      "name": "Alya Rahma",
+      "role": "AI builder",
+      "tagline": "Merakit tools yang memberi ruang untuk kreativitas.",
+      "skills": [
+        "AI tools",
+        "Otomasi",
+        "Product design"
+      ],
+      "bio": "Saya senang mengubah proses yang berulang menjadi alat yang membantu orang bekerja lebih tenang.",
+      "bioMore": "Karya saya mengeksplorasi AI sebagai teman berpikir untuk kreator dan usaha kecil.",
+      "avatar": "/avatars/alya-rahma.svg",
+      "contactUrl": null,
+      "portfolioUrl": null
+    },
+    {
+      "slug": "raka-aditya",
+      "name": "Raka Aditya",
+      "role": "Web developer",
+      "tagline": "Website yang tumbuh bersama usahamu.",
+      "skills": [
+        "Web development",
+        "UI design",
+        "Landing page"
+      ],
+      "bio": "Saya membantu usaha kecil menghadirkan ceritanya di web melalui desain yang jernih dan pengalaman yang nyaman.",
+      "bioMore": "Bagi saya, website yang baik memudahkan orang menemukan informasi dan mengambil langkah berikutnya.",
+      "avatar": "/avatars/raka-aditya.svg",
+      "contactUrl": null,
+      "portfolioUrl": null
+    },
+    {
+      "slug": "sinta-laras",
+      "name": "Sinta Laras",
+      "role": "Productivity creator",
+      "tagline": "Sistem sederhana untuk hari yang lebih tertata.",
+      "skills": [
+        "Produktivitas",
+        "Perencanaan",
+        "Template"
+      ],
+      "bio": "Saya berbagi cara menyusun pekerjaan agar ide tidak berhenti di catatan.",
+      "bioMore": "Template yang saya buat memberi tempat untuk proyek, rencana, dan kebiasaan kecil yang ingin dijaga.",
+      "avatar": "/avatars/sinta-laras.svg",
+      "contactUrl": null,
+      "portfolioUrl": null
+    },
+    {
+      "slug": "bima-saputra",
+      "name": "Bima Saputra",
+      "role": "Content educator",
+      "tagline": "Membantu ide menemukan cerita yang tepat.",
+      "skills": [
+        "Storytelling",
+        "Strategi konten",
+        "Presentasi"
+      ],
+      "bio": "Saya percaya setiap orang punya sesuatu yang layak dibagikan. Tantangannya sering kali adalah menemukan cara bercerita.",
+      "bioMore": "Lewat materi praktis dan latihan, saya membantu kreator menyampaikan ide dengan lebih jelas.",
+      "avatar": "/avatars/bima-saputra.svg",
+      "contactUrl": null,
+      "portfolioUrl": null
+    }
+  ],
+  "works": [
+    {
+      "slug": "studio-kit",
+      "name": "Studio Kit",
+      "category": "template",
+      "creator": "nadia-putri",
+      "price": 149000,
+      "description": "Identitas visual untuk brand pertamamu.",
+      "art": "studio",
+      "featured": true,
+      "isNew": false,
+      "date": "2026-12-15",
+      "tags": [
+        "branding",
+        "UMKM",
+        "identitas visual"
+      ],
+      "startingPrice": false,
+      "actionUrl": null,
+      "actionLabel": "Beli Studio Kit",
+      "problem": "Punya produk bagus, tetapi tampilan brand belum konsisten? Studio Kit membantu menyatukan warna, tipografi, dan elemen visual agar usahamu tampil lebih percaya diri.",
+      "audience": "Pemilik UMKM, kreator digital, dan freelancer yang sedang membangun identitas brand pertamanya.",
+      "includes": [
+        "Panduan identitas visual",
+        "Template media sosial",
+        "Kartu nama & stationery",
+        "Panduan penggunaan"
+      ],
+      "gallery": [
+        "/art/studio.svg",
+        "/art/studio-detail.svg"
+      ]
+    },
+    {
+      "slug": "rapi-finansial",
+      "name": "Rapi Finansial",
+      "category": "produk-digital",
+      "creator": "dimas-pratama",
+      "price": 79000,
+      "description": "Catat keuangan, pahami arah bisnismu.",
+      "art": "finance",
+      "featured": true,
+      "isNew": false,
+      "date": "2026-12-14",
+      "tags": [
+        "uang",
+        "spreadsheet",
+        "UMKM"
+      ],
+      "startingPrice": false,
+      "actionUrl": null,
+      "actionLabel": "Beli Rapi Finansial",
+      "problem": "Catatan pemasukan dan pengeluaran yang tersebar membuat kondisi usaha sulit dipahami. Rapi Finansial menyatukan catatan dan ringkasannya dalam satu tempat.",
+      "audience": "Pemilik usaha kecil dan freelancer yang ingin mulai merapikan pencatatan keuangan.",
+      "includes": [
+        "Template pencatatan transaksi",
+        "Ringkasan bulanan",
+        "Kategori keuangan",
+        "Panduan memulai"
+      ],
+      "gallery": [
+        "/art/finance.svg",
+        "/art/finance-detail.svg"
+      ]
+    },
+    {
+      "slug": "katakita-ai",
+      "name": "KataKita AI",
+      "category": "ai-tools",
+      "creator": "alya-rahma",
+      "price": 0,
+      "description": "Dari ide mentah jadi konten siap tayang.",
+      "art": "ai",
+      "featured": true,
+      "isNew": false,
+      "date": "2026-12-13",
+      "tags": [
+        "AI",
+        "copywriting",
+        "konten"
+      ],
+      "startingPrice": false,
+      "actionUrl": null,
+      "actionLabel": "Coba karya",
+      "problem": "Layar kosong sering membuat ide berhenti sebelum dimulai. KataKita AI membantu menyusun draf awal yang bisa kamu kembangkan dengan suaramu sendiri.",
+      "audience": "Kreator konten dan pemilik usaha yang ingin menyusun ide tulisan dengan lebih terarah.",
+      "includes": [
+        "Ruang ide konten",
+        "Contoh alur penulisan",
+        "Pilihan gaya bahasa",
+        "Panduan penyuntingan"
+      ],
+      "gallery": [
+        "/art/ai.svg",
+        "/art/ai-detail.svg"
+      ]
+    },
+    {
+      "slug": "website-umkm",
+      "name": "Website untuk UMKM",
+      "category": "jasa",
+      "creator": "raka-aditya",
+      "price": 1500000,
+      "description": "Website yang tumbuh bersama usahamu.",
+      "art": "coffee",
+      "featured": true,
+      "isNew": false,
+      "date": "2026-12-12",
+      "tags": [
+        "website",
+        "usaha kecil",
+        "UMKM"
+      ],
+      "startingPrice": true,
+      "actionUrl": null,
+      "actionLabel": "Hubungi kreator",
+      "problem": "Website untuk UMKM membantu kamu memulai dengan arah yang lebih jelas. Susunan yang siap dipakai mengurangi pekerjaan berulang, sehingga kamu bisa fokus mengembangkan ide dan menyesuaikannya dengan kebutuhanmu.",
+      "audience": "Kreator, freelancer, dan pemilik usaha kecil yang mencari cara praktis untuk mengembangkan karya dan usahanya.",
+      "includes": [
+        "Diskusi kebutuhan proyek",
+        "Rancangan sesuai kebutuhan",
+        "Panduan langkah awal",
+        "Serah terima hasil pekerjaan"
+      ],
+      "gallery": [
+        "/art/coffee.svg",
+        "/art/coffee-detail.svg"
+      ]
+    },
+    {
+      "slug": "ruang-kerja",
+      "name": "Notion Ruang Kerja",
+      "category": "template",
+      "creator": "sinta-laras",
+      "price": 59000,
+      "description": "Satu ruang untuk proyek dan rencana.",
+      "art": "planner",
+      "featured": true,
+      "isNew": false,
+      "date": "2026-12-11",
+      "tags": [
+        "produktivitas",
+        "notion",
+        "kerja"
+      ],
+      "startingPrice": false,
+      "actionUrl": null,
+      "actionLabel": "Beli Notion Ruang Kerja",
+      "problem": "Notion Ruang Kerja membantu kamu memulai dengan arah yang lebih jelas. Susunan yang siap dipakai mengurangi pekerjaan berulang, sehingga kamu bisa fokus mengembangkan ide dan menyesuaikannya dengan kebutuhanmu.",
+      "audience": "Kreator, freelancer, dan pemilik usaha kecil yang mencari cara praktis untuk mengembangkan karya dan usahanya.",
+      "includes": [
+        "Materi utama siap pakai",
+        "Contoh penggunaan",
+        "Panduan langkah awal",
+        "Petunjuk penyesuaian"
+      ],
+      "gallery": [
+        "/art/planner.svg",
+        "/art/planner-detail.svg"
+      ]
+    },
+    {
+      "slug": "cerita-lewat-konten",
+      "name": "Cerita Lewat Konten",
+      "category": "kelas-konten",
+      "creator": "bima-saputra",
+      "price": 199000,
+      "description": "Belajar menyusun cerita yang berkesan.",
+      "art": "course",
+      "featured": true,
+      "isNew": false,
+      "date": "2026-12-10",
+      "tags": [
+        "kelas",
+        "storytelling",
+        "belajar"
+      ],
+      "startingPrice": false,
+      "actionUrl": null,
+      "actionLabel": "Beli Cerita Lewat Konten",
+      "problem": "Cerita Lewat Konten membantu kamu memulai dengan arah yang lebih jelas. Susunan yang siap dipakai mengurangi pekerjaan berulang, sehingga kamu bisa fokus mengembangkan ide dan menyesuaikannya dengan kebutuhanmu.",
+      "audience": "Kreator, freelancer, dan pemilik usaha kecil yang mencari cara praktis untuk mengembangkan karya dan usahanya.",
+      "includes": [
+        "Materi utama siap pakai",
+        "Contoh penggunaan",
+        "Panduan langkah awal",
+        "Petunjuk penyesuaian"
+      ],
+      "gallery": [
+        "/art/course.svg",
+        "/art/course-detail.svg"
+      ]
+    },
+    {
+      "slug": "invoice-praktis",
+      "name": "Invoice Praktis",
+      "category": "produk-digital",
+      "creator": "dimas-pratama",
+      "price": 0,
+      "description": "Invoice profesional dalam hitungan menit.",
+      "art": "invoice",
+      "featured": false,
+      "isNew": true,
+      "date": "2026-12-23",
+      "tags": [
+        "tagihan",
+        "keuangan",
+        "UMKM"
+      ],
+      "startingPrice": false,
+      "actionUrl": null,
+      "actionLabel": "Coba karya",
+      "problem": "Invoice Praktis membantu kamu memulai dengan arah yang lebih jelas. Susunan yang siap dipakai mengurangi pekerjaan berulang, sehingga kamu bisa fokus mengembangkan ide dan menyesuaikannya dengan kebutuhanmu.",
+      "audience": "Kreator, freelancer, dan pemilik usaha kecil yang mencari cara praktis untuk mengembangkan karya dan usahanya.",
+      "includes": [
+        "Materi utama siap pakai",
+        "Contoh penggunaan",
+        "Panduan langkah awal",
+        "Petunjuk penyesuaian"
+      ],
+      "gallery": [
+        "/art/invoice.svg",
+        "/art/invoice-detail.svg"
+      ]
+    },
+    {
+      "slug": "social-carousel-kit",
+      "name": "Social Carousel Kit",
+      "category": "template",
+      "creator": "nadia-putri",
+      "price": 89000,
+      "description": "Konten edukasi dengan tampilan konsisten.",
+      "art": "carousel",
+      "featured": false,
+      "isNew": true,
+      "date": "2026-12-22",
+      "tags": [
+        "instagram",
+        "konten",
+        "desain"
+      ],
+      "startingPrice": false,
+      "actionUrl": null,
+      "actionLabel": "Beli Social Carousel Kit",
+      "problem": "Social Carousel Kit membantu kamu memulai dengan arah yang lebih jelas. Susunan yang siap dipakai mengurangi pekerjaan berulang, sehingga kamu bisa fokus mengembangkan ide dan menyesuaikannya dengan kebutuhanmu.",
+      "audience": "Kreator, freelancer, dan pemilik usaha kecil yang mencari cara praktis untuk mengembangkan karya dan usahanya.",
+      "includes": [
+        "Materi utama siap pakai",
+        "Contoh penggunaan",
+        "Panduan langkah awal",
+        "Petunjuk penyesuaian"
+      ],
+      "gallery": [
+        "/art/carousel.svg",
+        "/art/carousel-detail.svg"
+      ]
+    },
+    {
+      "slug": "landing-page-sprint",
+      "name": "Landing Page Sprint",
+      "category": "jasa",
+      "creator": "raka-aditya",
+      "price": 950000,
+      "description": "Halaman penawaran yang jelas dan terarah.",
+      "art": "landing",
+      "featured": false,
+      "isNew": true,
+      "date": "2026-12-21",
+      "tags": [
+        "website",
+        "landing page",
+        "UMKM"
+      ],
+      "startingPrice": true,
+      "actionUrl": null,
+      "actionLabel": "Hubungi kreator",
+      "problem": "Landing Page Sprint membantu kamu memulai dengan arah yang lebih jelas. Susunan yang siap dipakai mengurangi pekerjaan berulang, sehingga kamu bisa fokus mengembangkan ide dan menyesuaikannya dengan kebutuhanmu.",
+      "audience": "Kreator, freelancer, dan pemilik usaha kecil yang mencari cara praktis untuk mengembangkan karya dan usahanya.",
+      "includes": [
+        "Diskusi kebutuhan proyek",
+        "Rancangan sesuai kebutuhan",
+        "Panduan langkah awal",
+        "Serah terima hasil pekerjaan"
+      ],
+      "gallery": [
+        "/art/landing.svg",
+        "/art/landing-detail.svg"
+      ]
+    },
+    {
+      "slug": "brand-brief-canvas",
+      "name": "Brand Brief Canvas",
+      "category": "produk-digital",
+      "creator": "nadia-putri",
+      "price": 0,
+      "description": "Petakan arah brand sebelum mendesain.",
+      "art": "canvas",
+      "featured": false,
+      "isNew": false,
+      "date": "2026-12-09",
+      "tags": [
+        "branding",
+        "strategi",
+        "UMKM"
+      ],
+      "startingPrice": false,
+      "actionUrl": null,
+      "actionLabel": "Coba karya",
+      "problem": "Brand Brief Canvas membantu kamu memulai dengan arah yang lebih jelas. Susunan yang siap dipakai mengurangi pekerjaan berulang, sehingga kamu bisa fokus mengembangkan ide dan menyesuaikannya dengan kebutuhanmu.",
+      "audience": "Kreator, freelancer, dan pemilik usaha kecil yang mencari cara praktis untuk mengembangkan karya dan usahanya.",
+      "includes": [
+        "Materi utama siap pakai",
+        "Contoh penggunaan",
+        "Panduan langkah awal",
+        "Petunjuk penyesuaian"
+      ],
+      "gallery": [
+        "/art/canvas.svg",
+        "/art/canvas-detail.svg"
+      ]
+    },
+    {
+      "slug": "planner-konten",
+      "name": "Planner Konten",
+      "category": "template",
+      "creator": "sinta-laras",
+      "price": 0,
+      "description": "Ide dan jadwal konten dalam satu tempat.",
+      "art": "calendar",
+      "featured": false,
+      "isNew": false,
+      "date": "2026-12-08",
+      "tags": [
+        "kalender",
+        "konten",
+        "rencana"
+      ],
+      "startingPrice": false,
+      "actionUrl": null,
+      "actionLabel": "Coba karya",
+      "problem": "Planner Konten membantu kamu memulai dengan arah yang lebih jelas. Susunan yang siap dipakai mengurangi pekerjaan berulang, sehingga kamu bisa fokus mengembangkan ide dan menyesuaikannya dengan kebutuhanmu.",
+      "audience": "Kreator, freelancer, dan pemilik usaha kecil yang mencari cara praktis untuk mengembangkan karya dan usahanya.",
+      "includes": [
+        "Materi utama siap pakai",
+        "Contoh penggunaan",
+        "Panduan langkah awal",
+        "Petunjuk penyesuaian"
+      ],
+      "gallery": [
+        "/art/calendar.svg",
+        "/art/calendar-detail.svg"
+      ]
+    },
+    {
+      "slug": "prompt-starter",
+      "name": "Prompt Starter",
+      "category": "ai-tools",
+      "creator": "alya-rahma",
+      "price": 49000,
+      "description": "Mulai percakapan AI dengan lebih terarah.",
+      "art": "prompt",
+      "featured": false,
+      "isNew": false,
+      "date": "2026-12-07",
+      "tags": [
+        "prompt",
+        "AI",
+        "ide"
+      ],
+      "startingPrice": false,
+      "actionUrl": null,
+      "actionLabel": "Beli Prompt Starter",
+      "problem": "Prompt Starter membantu kamu memulai dengan arah yang lebih jelas. Susunan yang siap dipakai mengurangi pekerjaan berulang, sehingga kamu bisa fokus mengembangkan ide dan menyesuaikannya dengan kebutuhanmu.",
+      "audience": "Kreator, freelancer, dan pemilik usaha kecil yang mencari cara praktis untuk mengembangkan karya dan usahanya.",
+      "includes": [
+        "Materi utama siap pakai",
+        "Contoh penggunaan",
+        "Panduan langkah awal",
+        "Petunjuk penyesuaian"
+      ],
+      "gallery": [
+        "/art/prompt.svg",
+        "/art/prompt-detail.svg"
+      ]
+    },
+    {
+      "slug": "pitch-deck-cerita",
+      "name": "Pitch Deck Cerita",
+      "category": "template",
+      "creator": "bima-saputra",
+      "price": 99000,
+      "description": "Susun ide menjadi presentasi meyakinkan.",
+      "art": "pitch",
+      "featured": false,
+      "isNew": false,
+      "date": "2026-12-06",
+      "tags": [
+        "presentasi",
+        "pitch deck",
+        "cerita"
+      ],
+      "startingPrice": false,
+      "actionUrl": null,
+      "actionLabel": "Beli Pitch Deck Cerita",
+      "problem": "Pitch Deck Cerita membantu kamu memulai dengan arah yang lebih jelas. Susunan yang siap dipakai mengurangi pekerjaan berulang, sehingga kamu bisa fokus mengembangkan ide dan menyesuaikannya dengan kebutuhanmu.",
+      "audience": "Kreator, freelancer, dan pemilik usaha kecil yang mencari cara praktis untuk mengembangkan karya dan usahanya.",
+      "includes": [
+        "Materi utama siap pakai",
+        "Contoh penggunaan",
+        "Panduan langkah awal",
+        "Petunjuk penyesuaian"
+      ],
+      "gallery": [
+        "/art/pitch.svg",
+        "/art/pitch-detail.svg"
+      ]
+    },
+    {
+      "slug": "portfolio-minimal",
+      "name": "Portfolio Minimal",
+      "category": "template",
+      "creator": "raka-aditya",
+      "price": 129000,
+      "description": "Tampilkan karya dengan percaya diri.",
+      "art": "portfolio",
+      "featured": false,
+      "isNew": false,
+      "date": "2026-12-05",
+      "tags": [
+        "website",
+        "portofolio",
+        "freelancer"
+      ],
+      "startingPrice": false,
+      "actionUrl": null,
+      "actionLabel": "Beli Portfolio Minimal",
+      "problem": "Portfolio Minimal membantu kamu memulai dengan arah yang lebih jelas. Susunan yang siap dipakai mengurangi pekerjaan berulang, sehingga kamu bisa fokus mengembangkan ide dan menyesuaikannya dengan kebutuhanmu.",
+      "audience": "Kreator, freelancer, dan pemilik usaha kecil yang mencari cara praktis untuk mengembangkan karya dan usahanya.",
+      "includes": [
+        "Materi utama siap pakai",
+        "Contoh penggunaan",
+        "Panduan langkah awal",
+        "Petunjuk penyesuaian"
+      ],
+      "gallery": [
+        "/art/portfolio.svg",
+        "/art/portfolio-detail.svg"
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "work": "katakita-ai",
+      "title": "Dari ide jadi draf pertama",
+      "duration": "00:08",
+      "src": "/demos/katakita-ai.webm"
+    },
+    {
+      "work": "rapi-finansial",
+      "title": "Kenali arah keuanganmu",
+      "duration": "00:08",
+      "src": "/demos/rapi-finansial.webm"
+    },
+    {
+      "work": "studio-kit",
+      "title": "Bangun identitas visualmu",
+      "duration": "00:08",
+      "src": "/demos/studio-kit.webm"
+    }
+  ]
+}
